@@ -1,0 +1,96 @@
+{
+  "name": "zipfilepreview",
+  "displayName": "Zip File Preview",
+  "description": "Preview and explore the contents of ZIP files directly in Visual Studio Code.",
+  "version": "1.0.0",
+  "icon": "images/icon.png",
+  "publisher": "fovelas",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "zip",
+    "preview",
+    "compress",
+    "explorer",
+    "viewer"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fovelas/vscode-zipfilepreview.git"
+  },
+  "bugs": {
+    "url": "https://github.com/fovelas/vscode-zipfilepreview/issues"
+  },
+  "homepage": "https://github.com/fovelas/vscode-zipfilepreview#readme",
+  "activationEvents": [
+    "onCustomEditor:zipfilepreview.zipEditor"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zipfilepreview.zipEditor",
+        "displayName": "Zip File Preview",
+        "selector": [
+          {
+            "filenamePattern": "*.zip"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "configuration": {
+      "title": "Zip File Preview",
+      "properties": {
+        "zipfilepreview.maxFileSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 1,
+          "description": "Maximum ZIP file size in MB. Files larger than this will show a warning before opening."
+        },
+        "zipfilepreview.maxEntryCount": {
+          "type": "number",
+          "default": 10000,
+          "minimum": 100,
+          "description": "Maximum number of entries in a ZIP file. Archives with more entries will show a warning before opening."
+        },
+        "zipfilepreview.maxDepth": {
+          "type": "number",
+          "default": 100,
+          "minimum": 1,
+          "maximum": 1000,
+          "description": "Maximum folder nesting depth for ZIP archives. Entries deeper than this will be excluded from the tree view."
+        }
+      }
+    },
+    "configurationDefaults": {
+      "workbench.editorAssociations": {
+        "*.zip": "zipfilepreview.zipEditor"
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "node esbuild.js --production",
+    "watch": "node esbuild.js --watch",
+    "lint": "eslint src --ext ts",
+    "compile": "tsc -p ./"
+  },
+  "dependencies": {
+    "jszip": "3.10.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.15.0",
+    "@typescript-eslint/parser": "^6.15.0",
+    "esbuild": "^0.19.11",
+    "eslint": "^8.56.0",
+    "typescript": "^5.3.3"
+  }
+}
